@@ -1,335 +1,153 @@
 import {
-  mobile,
-  backend,
-  creator,
-  web,
-  javascript,
-  typescript,
-  html,
-  css,
-  reactjs,
-  redux,
-  tailwind,
-  bootstrap,
-  nodejs,
-  mongodb,
-  git,
-  figma,
-  offerwall,
-  angular,
-  vodafone,
+  apple,
   fnac,
-  trofa,
   fujitsu,
   smatched,
-  apple,
-  myflix,
-  meet,
+  trofa,
+  vodafone,
+  offerwall,
   find_a_car,
-  threejs,
-  resume
+  myflix,
+  meet
 } from '../assets';
 
+export const profileInfo = {
+  name: 'Rui Afonso',
+  role: 'Full-Stack Software Developer',
+  location: 'Hamburg, Germany',
+  email: 'afonso.r.dev@gmail.com',
+  github: 'https://github.com/AfonsoRD',
+  linkedin: '',
+  currently: 'stuckeGROUP'
+};
+
 export const navLinks = [
+  { id: 'about', title: 'About' },
+  { id: 'experience', title: 'Experience' },
+  { id: 'stack', title: 'Stack' },
+  { id: 'projects', title: 'Projects' },
+  { id: 'contact', title: 'Contact' }
+];
+
+export const highlights = [
+  { value: '2+ yrs', label: 'Professional C# / .NET' },
+  { value: '3', label: 'Platforms: desktop, web, device' },
+  { value: '15 yrs', label: 'Working directly with clients' }
+];
+
+export const focusAreas = [
   {
-    id: 'about',
-    title: 'About'
+    code: 'UI',
+    title: 'Frontend & desktop',
+    text: 'Cross-platform interfaces with Avalonia UI and WPF, and web frontends with React and TypeScript. Interfaces are where I spend most of my time.'
   },
   {
-    id: 'work',
-    title: 'Work'
+    code: 'API',
+    title: 'Backend & data',
+    text: 'Services built on ASP.NET Core, Entity Framework Core and SQL Server, with domain-driven models and unit tests.'
   },
   {
-    id: 'projects',
-    title: 'Projects'
-  },
-  {
-    id: 'contact',
-    title: 'Contact'
+    code: 'HW',
+    title: 'Devices & delivery',
+    text: 'Firmware troubleshooting with the hardware side, and Docker containers that make the software run the same everywhere.'
   }
 ];
 
-const services = [
+export const stack = [
   {
-    title: 'Frontend Web Developer',
-    icon: web
+    group: 'Languages',
+    items: ['C#', 'TypeScript', 'JavaScript', 'SQL', 'HTML', 'CSS']
   },
   {
-    title: 'React Native Developer',
-    icon: mobile
+    group: 'Frontend & UI',
+    items: ['Avalonia UI', 'WPF', 'MVVM', 'React', 'Next.js', 'Redux', 'Tailwind CSS', 'Three.js']
   },
   {
-    title: 'Responsive Developer',
-    icon: backend
+    group: 'Backend & data',
+    items: ['.NET', 'ASP.NET Core', 'Entity Framework Core', 'SQL Server', 'Node.js', 'Express', 'MongoDB']
   },
   {
-    title: 'Backend Web Developer',
-    icon: creator
+    group: 'Tooling & delivery',
+    items: ['Docker', 'Git', 'GitHub Actions', 'xUnit', 'Visual Studio / Rider', 'Figma']
+  },
+  {
+    group: 'Hardware',
+    items: ['Firmware troubleshooting', 'Device communication', 'Electronics test tooling']
   }
 ];
 
-const resume_file = [
+export const experiences = [
   {
-    name: 'Resume',
-    resume_link: resume
+    title: 'Software Developer',
+    company: 'Stucke Elektronik GmbH · stuckeGROUP',
+    location: 'Hamburg, Germany · On-site',
+    date: 'Apr 2024 — Present',
+    current: true,
+    points: [
+      'Full-stack C# / .NET developer in an electronics manufacturing group, working on everything from user interface to database and device.',
+      'Build cross-platform desktop applications with Avalonia UI and maintain and extend existing WPF applications (MVVM).',
+      'Design backend services with ASP.NET Core, Entity Framework Core and SQL Server, including roles, permissions and domain logic covered by xUnit tests.',
+      'Package and run services in Docker containers, and troubleshoot firmware together with the hardware team.'
+    ],
+    tags: ['C#', '.NET', 'Avalonia UI', 'WPF', 'ASP.NET Core', 'EF Core', 'Docker']
+  },
+  {
+    title: 'React Front-End Developer (Internship)',
+    company: 'Smatched GmbH',
+    logo: smatched,
+    date: 'Oct 2023 — Jan 2024',
+    points: [
+      'Built responsive pages that work reliably on desktop, tablet and mobile.',
+      'Worked closely with UX/UI designers and other developers to integrate features smoothly.',
+      'Brought new ideas to product meetings to improve usability and design.'
+    ],
+    tags: ['React', 'JavaScript', 'CSS']
   }
 ];
 
-const technologies = [
-  {
-    name: 'HTML 5',
-    icon: html
-  },
-  {
-    name: 'CSS 3',
-    icon: css
-  },
-  {
-    name: 'JavaScript',
-    icon: javascript
-  },
-  {
-    name: 'TypeScript',
-    icon: typescript
-  },
-  {
-    name: 'React JS',
-    icon: reactjs
-  },
-  {
-    name: 'Redux Toolkit',
-    icon: redux
-  },
-  {
-    name: 'Angular JS',
-    icon: angular
-  },
-  {
-    name: 'Tailwind CSS',
-    icon: tailwind
-  },
-  {
-    name: 'Bootstrap CSS',
-    icon: bootstrap
-  },
-  {
-    name: 'Node JS',
-    icon: nodejs
-  },
-  {
-    name: 'MongoDB',
-    icon: mongodb
-  },
-  {
-    name: 'Three JS',
-    icon: threejs
-  },
-  {
-    name: 'Git',
-    icon: git
-  },
-  {
-    name: 'Figma',
-    icon: figma
-  }
+export const earlierCareer = [
+  { title: 'AppleCare Technical Advisor', company: 'Apple', logo: apple, date: '2023 — 2024' },
+  { title: 'Service Desk Agent', company: 'Fujitsu', logo: fujitsu, date: '2021' },
+  { title: 'Client Manager', company: 'Hospital Trofa Saúde', logo: trofa, date: '2019 — 2021' },
+  { title: 'Department Store Salesperson', company: 'FNAC Portugal', logo: fnac, date: '2018 — 2019' },
+  { title: 'Call Center Operator', company: 'Vodafone Portugal', logo: vodafone, date: '2016 — 2017' }
 ];
 
-const experiences = [
-  {
-    title: 'React Front-End Developer Internship',
-    company_name: 'Smatched',
-    icon: smatched,
-    iconBg: '#E6DEDD',
-    date: 'Oct 2023 - Jan 2024',
-    points: [
-      'Develop responsive website pages, ensuring the stability and functionality across multiple devices such as desktop, mobile, and talet',
-      'Collaboration with other developers and worked closely with UX/UI designers to ensure seamless integration of the project.',
-      'Participation with new ideas in meetings to improve the use and design of products.'
-    ]
-  },
-  {
-    title: 'Service Desk Agent',
-    company_name: 'Fujitsu',
-    icon: fujitsu,
-    iconBg: '#E6DEDD',
-    date: 'Feb 2021 - Sep 2021',
-    points: [
-      'Support for normal technical issues related to Microsoft products, operating system, basic networking, PCs for Schneider Electric in Spanish-speaking countries, English-speaking countries and Portugal.',
-      'Resolve problems as needed to provide the required level of service and meet or exceed customer/SLAs expectations. Monitor performance through reporting and statistical analysis.',
-      'Participation in SLA and KPI reviews and providing constructive feedback to the team.'
-    ]
-  },
-  {
-    title: 'Client Manager',
-    company_name: 'Hospital Trofa Saúde - Amadora ',
-    icon: trofa,
-    iconBg: '#E6DEDD',
-    date: 'Sep 2019 - Feb 2021',
-    points: [
-      'Optimization of the management of the operating room agenda and the office surgery of more than 15 medical specialties for two hospitals of Trofa Saúde in the Lisbon area .',
-      "Organization of documentation to request authorization for surgery to the client's health insurance.",
-      'Weekly report on percentage of surgeries performed, medical specialties, invoiced amounts and planning.'
-    ]
-  },
-  {
-    title: 'Department Store Salesperson',
-    company_name: 'FNAC Portugal',
-    icon: fnac,
-    iconBg: '#E6DEDD',
-    date: 'Oct 2018 - May 2019',
-    points: [
-      'Stock organization for easy access in product replacement.',
-      'Mastering the techniques and strategies for selling products and services, considering the focus on the client and achieving the results proposed by the team leader.',
-      'Excellent customer service with good communication skills, team spirit, initiative and dynamism, following the company values.'
-    ]
-  },
-  {
-    title: 'AppleCare Technical Advisor',
-    company_name: 'Apple Inc.',
-    icon: apple,
-    iconBg: '#E6DEDD',
-    date: 'Jan 2023 - Present',
-    points: [
-      'First line customer service for all Apple products in Spanish-speaking countries, English-speaking countries and Portugal.',
-      'On-site support to junior agents, quality control and SLA monitoring according to company standards.',
-      'Monitor performance through reporting and statistical analysis.',
-      'Participating in team meeting and providing constructive feedback to improve de SLA and KPI score.'
-    ]
-  },
-  {
-    title: 'Call Center Operator',
-    company_name: 'Vodafone Portugal',
-    icon: vodafone,
-    iconBg: '#E6DEDD',
-    date: 'May 2016 - Feb 2017',
-    points: [
-      'First and second line customer service, solving problems related to billing, service installation and new contract creation.',
-      'Back-office service, giving product-related support to Vodafone stores, organizing mailbox, monitoring installations by giving support to technicians responsible for installing fiber optics.'
-    ]
-  }
-];
-
-const projects = [
+export const projects = [
   {
     name: 'Offerwall Monetization',
     description:
-      'An Offerwall is a type of in-app advertising unit that allows users to earn rewards by completing certain actions like downloading apps, signing up for newsletters, or conducting surveys. The user earns in-game currency and the gaming publisher earns revenue. This app was built during my internship at Smatched GmbH using the latest version of React.JS, HTML and vanilla CSS',
-    tags: [
-      {
-        name: 'React.js',
-        color: 'blue-text-gradient'
-      },
-      {
-        name: 'HTML',
-        color: 'green-text-gradient'
-      },
-      {
-        name: 'Vanilla CSS',
-        color: 'pink-text-gradient'
-      },
-      {
-        name: 'Javascript',
-        color: 'green-text-gradient'
-      },
-      {
-        name: 'Firestorm',
-        color: 'pink-text-gradient'
-      }
-    ],
+      'An in-app offerwall where users earn rewards for completing actions and publishers earn revenue. Built during my internship at Smatched.',
+    tags: ['React', 'JavaScript', 'CSS', 'Firestore'],
     image: offerwall,
-    source_code_link: 'https://github.com/AfonsoRD?tab=repositories',
+    source_code_link: '',
     website_link: 'https://www.offerwallmonetization.com/'
   },
   {
     name: 'Find-a-Car',
     description:
-      'Introducing a business rent-a-car app, built with the latest Next.js 13 features, including server-side rendering and the Next.js 13 App Router. The app offers advanced search functionality, filtering options, and optimized metadata for improved SEO. With a well-organized file structure and adherence to clean code principles, maintainability is ensured. ',
-    tags: [
-      {
-        name: 'React.js',
-        color: 'blue-text-gradient'
-      },
-      {
-        name: 'Next.js 13',
-        color: 'green-text-gradient'
-      },
-      {
-        name: 'Tailwind CSS',
-        color: 'pink-text-gradient'
-      },
-      {
-        name: 'TypeScript',
-        color: 'green-text-gradient'
-      },
-      {
-        name: 'Vercel',
-        color: 'pink-text-gradient'
-      },
-      {
-        name: 'Server Side',
-        color: 'green-text-gradient'
-      }
-    ],
+      'A car rental app built with Next.js 13 and the App Router, with server-side rendering, search, filtering and SEO-friendly metadata.',
+    tags: ['Next.js', 'TypeScript', 'Tailwind', 'Vercel'],
     image: find_a_car,
     source_code_link: 'https://github.com/AfonsoRD/find_a_car',
     website_link: 'https://find-a-car.vercel.app/'
   },
   {
-    name: 'My Flix APP',
+    name: 'myFlix',
     description:
-      'This project is a single-page application (SPA), built using the MERN stack, that provides users with access to information about movies, directors, and genres. Users are able to create an account, update their personal data, and create a list of favorite movies.',
-    tags: [
-      {
-        name: 'React.js',
-        color: 'blue-text-gradient'
-      },
-      {
-        name: 'Node.js',
-        color: 'blue-text-gradient'
-      },
-      {
-        name: 'Express',
-        color: 'blue-text-gradient'
-      },
-      {
-        name: 'MongoDB',
-        color: 'green-text-gradient'
-      },
-      {
-        name: 'Bootstrap',
-        color: 'pink-text-gradient'
-      }
-    ],
+      'A MERN single-page app for browsing movies, directors and genres, with accounts, profile editing and favourites.',
+    tags: ['React', 'Node.js', 'Express', 'MongoDB'],
     image: myflix,
     source_code_link: 'https://github.com/AfonsoRD/myFlix-client',
     website_link: 'https://myflix-by-afonsord.netlify.app/login'
   },
   {
-    name: 'LEET - PWA',
+    name: 'LEET',
     description:
-      'This project is a PWA App to display events related to coding around the world. This progressive web application is serverless, hosted with AWS and built in React, using a test-driven development (TDD) technique. The application uses the Google Calendar API to fetch upcoming events.',
-    tags: [
-      {
-        name: 'React.js',
-        color: 'blue-text-gradient'
-      },
-      {
-        name: 'Express',
-        color: 'blue-text-gradient'
-      },
-      {
-        name: 'Node.js',
-        color: 'green-text-gradient'
-      },
-      {
-        name: 'Axios',
-        color: 'pink-text-gradient'
-      }
-    ],
+      'A serverless progressive web app, hosted on AWS and built test-first, that lists coding events worldwide from the Google Calendar API.',
+    tags: ['React', 'PWA', 'AWS Lambda', 'TDD'],
     image: meet,
     source_code_link: 'https://github.com/AfonsoRD/meet',
     website_link: 'https://afonsord.github.io/meet/'
   }
 ];
-
-export { services, technologies, experiences, projects, resume };

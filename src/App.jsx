@@ -1,35 +1,28 @@
-import { BrowserRouter } from 'react-router-dom';
+import { Navbar, Hero, About, Experience, Stack, Projects, Contact, Footer } from './components';
 
-import {
-  About,
-  Contact,
-  Experience,
-  Hero,
-  Navbar,
-  Tech,
-  Works,
-  StarsCanvas
-} from './components';
+const Divider = () => (
+  <div className='container-x'>
+    <div className='h-px bg-gradient-to-r from-transparent via-ink-700 to-transparent' />
+  </div>
+);
 
-const App = () => {
-  return (
-    <BrowserRouter>
-      <div className='relative z-0 bg-primary'>
-        <div className='bg-hero-pattern bg-cover bg-no-repeat bg-center'>
-          <Navbar />
-          <Hero />
-        </div>
-        <About />
-        <Experience />
-        <Tech />
-        <Works />
-        <div className='relative z-0'>
-          <Contact />
-          <StarsCanvas />
-        </div>
-      </div>
-    </BrowserRouter>
-  );
-};
+const App = () => (
+  <div className='relative min-h-screen bg-ink-950'>
+    <Navbar />
+    <main>
+      <Hero />
+      <About />
+      <Divider />
+      <Experience />
+      <Divider />
+      <Stack />
+      <Divider />
+      <Projects />
+      <Divider />
+      <Contact />
+    </main>
+    <Footer />
+  </div>
+);
 
 export default App;

@@ -1,35 +1,18 @@
-import React, { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
 import emailjs from '@emailjs/browser';
-
-import { styles } from '../styles';
-import { EarthCanvas } from './canvas';
-import { SectionWrapper } from '../hoc';
-import { slideIn } from '../utils/motion';
+import SectionHeader from './SectionHeader';
+import Reveal from './Reveal';
+import { profileInfo } from '../constants';
 
 const Contact = () => {
-  const formRef = useRef();
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    message: ''
-  });
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
 
-  const [loading, setLoading] = useState(false);
-
-  const handleChange = (e) => {
-    const { target } = e;
-    const { name, value } = target;
-
-    setForm({
-      ...form,
-      [name]: value
-    });
-  };
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setLoading(true);
+    setStatus('sending');
 
     emailjs
       .send(
@@ -37,118 +20,86 @@ const Contact = () => {
         'template_lel3kp7',
         {
           from_name: form.name,
-          to_name: 'Rui Afonso',
+          to_name: profileInfo.name,
           from_email: form.email,
-          to_email: 'afonso.r.dev@gmail.com',
+          to_email: profileInfo.email,
           message: form.message
         },
         'XJYnDQC_dXkvUwYm-'
       )
       .then(
         () => {
-          setLoading(false);
-          alert('Thank you. I will get back to you as soon as possible.');
-
-          setForm({
-            name: '',
-            email: '',
-            message: ''
-          });
+          setStatus('sent');
+          setForm({ name: '', email: '', message: '' });
         },
         (error) => {
-          setLoading(false);
-
-          console.log(error);
-
-          alert('something went wrong.');
+          console.error(error);
+          setStatus('error');
         }
       );
   };
 
   return (
-    <>
-      <motion.div
-        variants={slideIn('down', 'tween', 0.2, 1)}
-        className='flex-[0.75] bg-black-100 p-8 rounded-2xl'
-      >
-        <div
-          className={`xl:mt-12 flex xl:flex-row flex-col justify-center items-center gap-10 overflow-hidden text-white   text-[15px] font-bold`}
-        >
-          <p>Living in Bremen, Germany (Willing to Relocate) &nbsp;</p>
-          <p> &nbsp;+49 157 3560 2128 &nbsp; </p>
-          <p>&nbsp;Email: afonso.r.dev@gmail.com</p>
-        </div>
-      </motion.div>
-      <div
-        className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}
-      >
-        <motion.div
-          variants={slideIn('left', 'tween', 0.2, 1)}
-          className='flex-[0.75] bg-black-100 p-8 rounded-2xl'
-        >
-          <p className={styles.sectionSubText}>Get in touch</p>
-          <h3 className={styles.sectionHeadText}>Contact</h3>
+    <section id='contact' className='container-x py-28'>
+      <SectionHeader
+        index='05'
+        label='Contact'
+        title="Let's build something."
+        intro='Have a role, a project or a question? I usually reply within a day or two.'
+      />
 
-          <form
-            ref={formRef}
-            onSubmit={handleSubmit}
-            className='mt-12 flex flex-col gap-8'
-          >
-            <label className='flex flex-col'>
-              <span className='text-white font-medium mb-4'>Your Name</span>
-              <input
-                type='text'
-                name='name'
-                value={form.name}
-                onChange={handleChange}
-                required
-                placeholder="What's your good name?"
-                className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-              />
-            </label>
-            <label className='flex flex-col'>
-              <span className='text-white font-medium mb-4'>Your email</span>
-              <input
-                type='email'
-                name='email'
-                value={form.email}
-                onChange={handleChange}
-                required
-                placeholder="What's your web address?"
-                className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-              />
-            </label>
-            <label className='flex flex-col'>
-              <span className='text-white font-medium mb-4'>Your Message</span>
-              <textarea
-                rows={7}
-                name='message'
-                value={form.message}
-                onChange={handleChange}
-                required
-                placeholder='What you want to say?'
-                className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-              />
+      <div className='grid gap-10 lg:grid-cols-[0.8fr_1.2fr]'>
+        <Reveal className='space-y-4'>
+          {[
+            { k: 'email', v: profileInfo.email, href: `mailto:${profileInfo.email}` },
+            { k: 'github', v: 'github.com/AfonsoRD', href: profileInfo.github },
+            ...(profileInfo.linkedin ? [{ k: 'linkedin', v: 'LinkedIn', href: profileInfo.linkedin }] : []),
+            { k: 'location', v: profileInfo.location }
+          ].map((row) => (
+            <div key={row.k} className='panel flex items-center justify-between gap-4 px-5 py-4'>
+              <span className='label'>{row.k}</span>
+              {row.href ? (
+                <a href={row.href} target='_blank' rel='noreferrer' className='truncate text-[14px] text-fog-100 hover:text-accent'>
+                  {row.v}
+                </a>
+              ) : (
+                <span className='text-[14px] text-fog-100'>{row.v}</span>
+              )}
+            </div>
+          ))}
+        </Reveal>
+
+        <Reveal delay={0.08}>
+          <form onSubmit={handleSubmit} className='panel space-y-5 p-6 sm:p-8'>
+            <div className='grid gap-5 sm:grid-cols-2'>
+              <label className='block'>
+                <span className='label mb-2 block'>Name</span>
+                <input name='name' value={form.name} onChange={handleChange} required className='field' placeholder='Your name' />
+              </label>
+              <label className='block'>
+                <span className='label mb-2 block'>Email</span>
+                <input type='email' name='email' value={form.email} onChange={handleChange} required className='field' placeholder='you@company.com' />
+              </label>
+            </div>
+            <label className='block'>
+              <span className='label mb-2 block'>Message</span>
+              <textarea name='message' rows={6} value={form.message} onChange={handleChange} required className='field resize-none' placeholder='What are you working on?' />
             </label>
 
-            <button
-              type='submit'
-              className='bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary'
-            >
-              {loading ? 'Sending...' : 'Send'}
-            </button>
+            <div className='flex flex-wrap items-center gap-4'>
+              <button type='submit' disabled={status === 'sending'} className='btn-primary disabled:opacity-60'>
+                {status === 'sending' ? 'Sending…' : 'Send message'}
+              </button>
+              <p role='status' className='font-mono text-[12px]'>
+                {status === 'sent' && <span className='text-accent'>✓ Message sent. Thank you!</span>}
+                {status === 'error' && <span className='text-red-400'>Something went wrong. Please email me directly.</span>}
+              </p>
+            </div>
           </form>
-        </motion.div>
-
-        <motion.div
-          variants={slideIn('right', 'tween', 0.2, 1)}
-          className='xl:flex-1 xl:h-auto md:h-[550px] h-[350px]'
-        >
-          <EarthCanvas />
-        </motion.div>
+        </Reveal>
       </div>
-    </>
+    </section>
   );
 };
 
-export default SectionWrapper(Contact, 'contact');
+export default Contact;

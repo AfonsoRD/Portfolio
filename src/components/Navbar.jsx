@@ -1,107 +1,97 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-
-import { styles } from '../styles';
-import { navLinks } from '../constants';
+import { useEffect, useState } from 'react';
+import { navLinks, profileInfo } from '../constants';
 import { logo, menu, close } from '../assets';
 
 const Navbar = () => {
-  const [active, setActive] = useState('');
-  const [toggle, setToggle] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      if (scrollTop > 100) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-    window.addEventListener('scroll', handleScroll);
-
-    return () => window.removeEventListener('scroll', handleScroll);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    navLinks.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <nav
-      className={`${
-        styles.paddingX
-      } w-full flex items-center py-5 fixed top-0 z-20 ${
-        scrolled ? 'bg-primary' : 'bg-transparent'
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled ? 'border-b border-ink-700/70 bg-ink-950/80 backdrop-blur-md' : 'border-b border-transparent'
       }`}
     >
-      <div className='w-full flex justify-between items-center max-w-7xl mx-auto'>
-        <Link
-          to='/'
-          className='flex items-center gap-2'
-          onClick={() => {
-            setActive('');
-            window.scrollTo(0, 0);
-          }}
-        >
-          <img
-            src={logo}
-            alt='Rui Afonso logo'
-            className='w-9 h-9 object-contain'
-          />
-          <h2 className='text-white text-[18px] font-bold cursor-pointer flex '>
-            Rui Afonso &nbsp;
-            <span className='sm:block hidden'> | Web Developer</span>
-          </h2>
-        </Link>
+      <nav className='container-x flex h-16 items-center justify-between'>
+        <a href='#top' className='flex items-center gap-3' onClick={() => setOpen(false)}>
+          <img src={logo} alt='' className='h-7 w-7' />
+          <span className='font-mono text-[13px] text-fog-100'>
+            rui<span className='text-accent'>.</span>afonso
+          </span>
+        </a>
 
-        <ul className='list-none hidden sm:flex flex-row gap-10'>
-          {navLinks.map((nav) => (
-            <li
-              key={nav.id}
-              className={`${
-                active === nav.title ? 'text-white' : 'text-secondary'
-              } hover:text-white text-[18px] font-medium cursor-pointer`}
-              onClick={() => setActive(nav.title)}
-            >
-              <a href={`#${nav.id}`}>{nav.title}</a>
+        <ul className='hidden items-center gap-8 md:flex'>
+          {navLinks.map((link, i) => (
+            <li key={link.id}>
+              <a
+                href={`#${link.id}`}
+                className={`font-mono text-[12px] transition-colors ${
+                  active === link.id ? 'text-accent' : 'text-fog-500 hover:text-fog-100'
+                }`}
+              >
+                <span className='text-fog-600'>0{i + 1}.</span> {link.title}
+              </a>
             </li>
           ))}
+          <li>
+            <a href={`mailto:${profileInfo.email}`} className='btn-ghost !px-4 !py-2 !text-[12px] font-mono'>
+              Get in touch
+            </a>
+          </li>
         </ul>
 
-        {/* Mobile Navbar */}
+        <button
+          className='md:hidden'
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          <img src={open ? close : menu} alt='' className='h-6 w-6' />
+        </button>
+      </nav>
 
-        <div className='sm:hidden flex flex-1 justify-end items-center'>
-          <img
-            src={toggle ? close : menu}
-            alt='menu'
-            className='w-[28px] h-[28px] object-contain'
-            onClick={() => setToggle(!toggle)}
-          />
-
-          <div
-            className={`${
-              !toggle ? 'hidden' : 'flex'
-            } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
-          >
-            <ul className='list-none flex justify-end items-start flex-1 flex-col gap-4'>
-              {navLinks.map((nav) => (
-                <li
-                  key={nav.id}
-                  className={`font-poppins font-medium cursor-pointer text-[16px] ${
-                    active === nav.title ? 'text-white' : 'text-secondary'
-                  }`}
-                  onClick={() => {
-                    setToggle(!toggle);
-                    setActive(nav.title);
-                  }}
+      {open && (
+        <div className='border-t border-ink-700 bg-ink-950/95 backdrop-blur-md md:hidden'>
+          <ul className='container-x flex flex-col gap-1 py-4'>
+            {navLinks.map((link, i) => (
+              <li key={link.id}>
+                <a
+                  href={`#${link.id}`}
+                  onClick={() => setOpen(false)}
+                  className='block py-2 font-mono text-[13px] text-fog-300'
                 >
-                  <a href={`#${nav.id}`}>{nav.title}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
+                  <span className='text-accent'>0{i + 1}.</span> {link.title}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-    </nav>
+      )}
+    </header>
   );
 };
 

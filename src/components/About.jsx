@@ -1,77 +1,49 @@
-import React from 'react';
-import { Tilt } from 'react-tilt';
-import { motion } from 'framer-motion';
+import SectionHeader from './SectionHeader';
+import Reveal from './Reveal';
+import { focusAreas } from '../constants';
 
-import { styles } from '../styles';
-import { services } from '../constants';
-import { fadeIn, textVariant } from '../utils/motion';
+const About = () => (
+  <section id='about' className='container-x py-28'>
+    <SectionHeader
+      index='01'
+      label='About'
+      title='Engineer by trade, communicator by background.'
+    />
 
-import { SectionWrapper } from '../hoc';
+    <div className='grid gap-12 lg:grid-cols-[1fr_1.1fr]'>
+      <Reveal className='space-y-5 text-[15.5px] leading-7 text-fog-500'>
+        <p>
+          I&apos;m a full-stack software developer at <span className='text-fog-100'>stuckeGROUP</span>, an electronics
+          group, where I work across the whole system: desktop interfaces, backend services, databases, containers,
+          and sometimes the firmware on the device itself.
+        </p>
+        <p>
+          The frontend is where I&apos;m most at home. I care about interfaces that are clear, fast and pleasant to
+          use, built on code that the next developer can trust.
+        </p>
+        <p>
+          Before software I spent about 15 years working directly with clients, and over 10 years leading the bass
+          section of an orchestra. Both taught me to listen first, work as a team, and pay attention to detail.
+        </p>
+      </Reveal>
 
-const ServiceCard = ({ index, title, icon }) => (
-  <Tilt className='xs:w-[250px] w-full'>
-    <motion.div
-      variants={fadeIn('right', 'spring', index * 0.5, 0.75)}
-      className='w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card'
-    >
-      <div
-        options={{
-          max: 45,
-          scale: 1,
-          speed: 450
-        }}
-        className='bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col'
-      >
-        <img
-          src={icon}
-          alt=''
-          className='w-16 h-16 object-contain'
-        />
-
-        <h3 className='text-white text-[20px] font-bold text-center'>
-          {title}
-        </h3>
-      </div>
-    </motion.div>
-  </Tilt>
-);
-
-const About = () => {
-  return (
-    <>
-      <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>Introduction</p>
-        <h2 className={styles.sectionHeadText}>Overview</h2>
-      </motion.div>
-
-      <motion.p
-        variants={fadeIn('', '', 0.1, 1)}
-        className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
-      >
-        I am a creative Full-Stack Web Developer with a background in music and
-        management. My passion for problem solving and detail are skills I've
-        acquired over time after about 15 years of working in direct client
-        contact. With more than 10 years of experience leading a bass section in
-        an orchestra, I consider team spirit at work an essential point in the
-        development of unique applications. I decided to change career after
-        wanting to give myself a new challenge, combining my love for technology
-        and my knowledge about programming acquired through my hobbies. My
-        career goal is to belong to a frontend team in a company that shares the
-        same values as mine and that I can add something with my personality and
-        knowledge.
-      </motion.p>
-
-      <div className='mt-20 flex flex-wrap gap-10'>
-        {services.map((service, index) => (
-          <ServiceCard
-            key={service.title}
-            index={index}
-            {...service}
-          />
+      <div className='grid gap-4'>
+        {focusAreas.map((area, i) => (
+          <Reveal key={area.title} delay={i * 0.08}>
+            <div className='panel group flex gap-5 p-5 transition-colors hover:border-accent/40'>
+              <span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-ink-700 bg-ink-850 font-mono text-[11px] text-accent'>
+                {area.code}
+              </span>
+              <div>
+                <h3 className='text-[15px] font-medium text-fog-100'>{area.title}</h3>
+                <p className='mt-1.5 text-[14px] leading-6 text-fog-500'>{area.text}</p>
+              </div>
+            </div>
+          </Reveal>
         ))}
       </div>
-    </>
-  );
-};
+    </div>
+  </section>
+);
 
-export default SectionWrapper(About, 'about');
+export default About;
